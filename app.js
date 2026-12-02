@@ -5,10 +5,26 @@ const TABS = { student: [["profile", "Profile"], ["schemes", "Schemes"], ["docs"
 const ALL = ["profile", "schemes", "docs", "apply", "chat", "admin"];
 let me = null, mode = "login";
 
+const API_BASE = "https://scholarshipportal-backend-usej.onrender.com";
+
 async function api(path, method = "GET", body) {
-  const r = await fetch("/api" + path, { method, headers: { "Content-Type": "application/json", "X-Requested-With": "sts" }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(API_BASE + "/api" + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Requested-With": "sts"
+    },
+    credentials: "include",
+    body: body ? JSON.stringify(body) : undefined
+  });
+
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) { if (r.status === 401 && me) leave(); throw new Error(j.error || "Request failed"); }
+
+  if (!r.ok) {
+    if (r.status === 401 && me) leave();
+    throw new Error(j.error || "Request failed");
+  }
+
   return j;
 }
 function go(k) {
