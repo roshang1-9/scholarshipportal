@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST Scholarship Portal</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1d2a1f;--mu:#5d6b60;--ac:#2e7d4f;--ac2:#e8f3ec;--bd:#d9ded8;--wa:#b26a00;--er:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121813;--card:#1b241d;--tx:#e6ece7;--mu:#9fb0a3;--ac:#5cc185;--ac2:#22332a;--bd:#2f3d33;--wa:#e0a24a;--er:#f2827a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px;border-bottom:1px solid var(--bd);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 10px}
+nav{display:flex;gap:6px;padding:10px 16px;overflow-x:auto}
+button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
+button.on,button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--ac2);color:var(--ac)}
+.tag.w{background:transparent;border:1px solid var(--wa);color:var(--wa)}.tag.e{background:transparent;border:1px solid var(--er);color:var(--er)}
+.mu{color:var(--mu);font-size:13px}.ov{overflow-x:auto}.hide{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.step{display:flex;gap:10px;margin:6px 0;align-items:center}.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--bd)}.dot.d{background:var(--ac);border-color:var(--ac)}
+.bar{height:16px;background:var(--ac);border-radius:4px;min-width:2px}
+#chat{height:260px;overflow-y:auto;border:1px solid var(--bd);border-radius:8px;padding:10px;background:var(--bg);margin-bottom:8px}
+.m{margin:6px 0;padding:8px 10px;border-radius:10px;max-width:85%}.m.u{background:var(--ac);color:#fff;margin-left:auto}.m.b{background:var(--ac2)}
+body.out nav,body.out main,body.out #who,body.out #logout{display:none}body.in #login{display:none}
+</style>
+</head>
+<body class="out">
+<header><h1>ST Scholarship Portal</h1><div><span id="who" class="mu"></span> <button id="logout">Log out</button></div></header>
+
+<section id="login" class="card" style="max-width:420px;margin:30px auto">
+<h2>Welcome</h2>
+<div style="display:flex;gap:6px"><button class="p" id="tLogin">Sign in</button><button id="tReg">Register (student)</button></div>
+<div id="fReg" class="hide"><label for="rName">Full name</label><input id="rName" autocomplete="name"></div>
+<label for="lu">Username</label><input id="lu" autocomplete="username">
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+<div id="fRole"><label for="lr">Sign in as</label><select id="lr"><option value="student">Student</option><option value="admin">Admin</option></select></div>
+<label><input type="checkbox" id="rem" checked>Keep me signed in for 7 days</label>
+<p><button class="p" id="go1">Sign in</button> <span id="lmsg" class="mu"></span></p>
+</section>
+
+<nav id="nav"></nav>
+<main>
+<section id="p-profile" class="card"><h2>Student profile</h2>
+<div class="grid">
+<div><label>Date of birth</label><input id="dob" type="date"></div>
+<div><label>Aadhaar (last 4 digits only)</label><input id="aad" maxlength="4" inputmode="numeric"></div>
+<div><label>State</label><select id="state"><option>Madhya Pradesh</option><option>Chhattisgarh</option><option>Jharkhand</option><option>Odisha</option><option>Maharashtra</option><option>Rajasthan</option><option>Gujarat</option><option>Other</option></select></div>
+<div><label>Category</label><select id="cat"><option>ST</option><option>SC</option><option>OBC</option><option>General</option></select></div>
+<div><label>Annual family income (₹)</label><input id="inc" type="number" min="0"></div>
+<div><label>Course level</label><select id="lvl"><option value="pre">Class 9–10</option><option value="post" selected>Class 11 to Graduate/PG</option><option value="phd">M.Phil / Ph.D.</option><option value="abroad">Overseas study</option></select></div>
+<div><label>Last exam percentage</label><input id="pct" type="number" min="0" max="100"></div>
+</div>
+<p><button class="p" id="save">Save profile</button> <span id="saved" class="mu"></span></p></section>
+
+<section id="p-schemes" class="card"><h2>Scheme discovery</h2><p class="mu">Rules are illustrative samples. Confirm limits on scholarships.gov.in.</p><div id="schemeList"></div></section>
+
+<section id="p-docs" class="card"><h2>Document check</h2>
+<p class="mu">Enter the values printed on your documents. The server compares them with your saved profile.</p>
+<div class="grid">
+<div><label>Name on caste certificate</label><input id="dName"></div>
+<div><label>Category on certificate</label><select id="dCat"><option>ST</option><option>SC</option><option>OBC</option><option>General</option></select></div>
+<div><label>Income on certificate (₹)</label><input id="dInc" type="number"></div>
+<div><label>Name on marksheet</label><input id="dMName"></div>
+<div><label>Percentage on marksheet</label><input id="dPct" type="number"></div>
+<div><label>Certificate issue date</label><input id="dIss" type="date"></div>
+</div>
+<p><button class="p" id="verify">Run verification</button></p><div id="docOut"></div></section>
+
+<section id="p-apply" class="card"><h2>Apply and track</h2>
+<label for="appScheme">Scheme</label><select id="appScheme"></select>
+<p><button class="p" id="submitApp">Submit application</button> <span id="appMsg" class="mu"></span></p><div id="track"></div></section>
+
+<section id="p-chat" class="card"><h2>Help assistant</h2><div id="chat"></div>
+<div style="display:flex;gap:6px"><input id="q" placeholder="Ask about documents, deadline, status, payment…"><button class="p" id="send">Send</button></div></section>
+
+<section id="p-admin"><div class="card"><h2>Admin dashboard</h2><div id="kpis" class="grid"></div></div>
+<div class="card"><h2>Applications by stage</h2><div id="chart"></div></div>
+<div class="card"><h2>Application queue</h2><div class="ov"><table id="tbl"></table></div></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

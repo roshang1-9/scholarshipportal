@@ -1,0 +1,9 @@
+{
+  "name": "st-scholarship-portal",
+  "version": "1.0.0",
+  "description": "Scholarship portal for ST students with real login, SQLite database and role-based access",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node server.js", "create-admin": "node create-admin.js" },
+  "dependencies": { "bcryptjs": "^2.4.3", "express": "^4.19.2" }
+}
